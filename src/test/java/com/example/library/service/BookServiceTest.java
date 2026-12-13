@@ -19,4 +19,26 @@ class BookServiceTest {
         assertThat(books).hasSize(3);
         assertThat(books.get(0).getTitle()).isEqualTo("Clean Code");
     }
+
+    @Test
+    void searchByTitleReturnsMatchingBooks() {
+        List<Book> books = bookService.searchByTitle("clean");
+
+        assertThat(books).hasSize(2);
+    }
+
+    @Test
+    void searchByTitleIgnoresCaseAndSpaces() {
+        List<Book> books = bookService.searchByTitle("  JAVA  ");
+
+        assertThat(books).hasSize(1);
+        assertThat(books.get(0).getTitle()).isEqualTo("Effective Java");
+    }
+
+    @Test
+    void searchByTitleWithEmptyValueReturnsAllBooks() {
+        List<Book> books = bookService.searchByTitle("");
+
+        assertThat(books).hasSize(3);
+    }
 }

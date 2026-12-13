@@ -3,7 +3,9 @@ package com.example.library.repository;
 import com.example.library.model.Book;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 @Repository
 public class InMemoryBookRepository implements BookRepository {
@@ -17,5 +19,17 @@ public class InMemoryBookRepository implements BookRepository {
     @Override
     public List<Book> findAll() {
         return books;
+    }
+
+    @Override
+    public List<Book> findByTitleContaining(String title) {
+        List<Book> result = new ArrayList<>();
+        String needle = title.toLowerCase(Locale.ROOT);
+        for (Book book : books) {
+            if (book.getTitle().toLowerCase(Locale.ROOT).contains(needle)) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 }
