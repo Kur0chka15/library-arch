@@ -18,4 +18,15 @@ public class BookService {
     public List<Book> findAllBooks() {
         return bookRepository.findAll();
     }
+
+    public List<Book> searchByTitle(String title) {
+        if (title == null) {
+            return findAllBooks();
+        }
+        String trimmed = title.trim();
+        if (trimmed.isEmpty()) {
+            return findAllBooks();
+        }
+        return bookRepository.findByTitleContaining(trimmed);
+    }
 }
